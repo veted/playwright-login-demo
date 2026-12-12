@@ -1,0 +1,52 @@
+package test.tests;
+
+import com.microsoft.playwright.*;
+import org.junit.jupiter.api.*;
+import pages.LoginPage;
+
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
+public class LoginTest {
+
+    private static Playwright playwright;
+    private static Browser browser;
+    private BrowserContext context;
+    private Page page;
+
+    @BeforeAll
+    static void lauchBrowser(){
+        playwright = Playwright.create();
+        browser = playwright.chromium().launch(
+                new BrowserType.LaunchOptions().setHeadless(false)
+        );
+    }
+
+    @BeforeEach
+    void createContextPage(){
+        context = browser.newContext();
+        page = context.newPage();
+    }
+
+    @Test
+    void deveRealizarLoginComSucesso() {
+        LoginPage loginPage = new LoginPage(page);
+        loginPage.navigate("https://the-internet.herokuapp.com/login");
+        loginPage.login("tomsmith", "SuperSecretPassword!");
+
+        assertThat(page.locator(".flash.success"))
+                .containsText("You logged into a secure area!");
+    }
+
+    @AfterEach
+    void closeContext(){
+        context.close();
+    }
+
+    @AfterAll
+    static void closeBrowser(){
+        browser.close();
+        playwright.close();
+    }
+
+
+}
