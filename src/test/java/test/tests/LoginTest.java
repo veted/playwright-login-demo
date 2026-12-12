@@ -14,10 +14,11 @@ public class LoginTest {
     private Page page;
 
     @BeforeAll
-    static void lauchBrowser(){
+    static void lauchBrowser() {
+        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
         playwright = Playwright.create();
         browser = playwright.chromium().launch(
-                new BrowserType.LaunchOptions().setHeadless(false)
+                new BrowserType.LaunchOptions().setHeadless(headless)
         );
     }
 
