@@ -23,7 +23,7 @@ public class LoginTest {
     }
 
     @BeforeEach
-    void createContextPage(){
+    void createContextPage() {
         context = browser.newContext();
         page = context.newPage();
     }
@@ -38,13 +38,33 @@ public class LoginTest {
                 .containsText("You logged into a secure area!");
     }
 
+    @Test
+    void deveExibirErroAoInformarUsuarioInvalido() {
+        LoginPage loginPage = new LoginPage(page);
+        loginPage.navigate("https://the-internet.herokuapp.com/login");
+        loginPage.login("usuarioInvalido", "SuperSecretPassword!");
+
+        assertThat(page.locator(".flash.error"))
+                .containsText("Your username is invalid!");
+    }
+
+    @Test
+    void deveExibirErroAoInformarSenhaInvalida() {
+        LoginPage loginPage = new LoginPage(page);
+        loginPage.navigate("https://the-internet.herokuapp.com/login");
+        loginPage.login("tomsmith", "SenhaInvalida!");
+
+        assertThat(page.locator(".flash.error"))
+                .containsText("Your password is invalid!");
+    }
+
     @AfterEach
-    void closeContext(){
+    void closeContext() {
         context.close();
     }
 
     @AfterAll
-    static void closeBrowser(){
+    static void closeBrowser() {
         browser.close();
         playwright.close();
     }

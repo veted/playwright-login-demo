@@ -24,4 +24,4 @@ jobs:
         run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps chromium"
 
       - name: Executar testes com Maven
-        run: mvn test -Dheadless=true
+        run: mvn -B -ntp test -Dheadless=true
